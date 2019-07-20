@@ -37,11 +37,13 @@ Create user for the application
 SENTRY_DSN = <SENTRY_KEY>
 ```
 
-* create and populate the environment variables: `vim ui/.env`:
+* create and populate the environment variables: `vim ui/.env.production`:
 ```
-REACT_APP_MAPBOX_ACCESS_TOKEN = <MB_KEY>
-REACT_APP_SENTRY_DSN = <SENTRY_KEY>
-REACT_APP_GOOGLE_ANALYTICS = <GA_KEY>
+GATSBY_MAPBOX_API_TOKEN = <token>
+GATSBY_SENTRY_DSN = <dsn>
+GATSBY_GOOGLE_ANALYTICS_ID = <ga id>
+GATSBY_API_HOST = <root URL of API host>
+GATSBY_TILE_HOST = <root URL of tile host>
 ```
 
 
@@ -120,7 +122,7 @@ Verify that each service runs properly.  For each service name in `deploy/servic
 ## Build and deploy frontend (needed after code updates)
 * `sudo su app`
 * `cd ~/sarp/ui`
-* `npm install`  (note: if you have updated dependencies, you may need to remove `node_modules` folder and reinstall all.  Also note: since we are using an alpha version of react to use hooks, you may have to force install of latest: `npm install react@next react-dom@next`)
+* `npm install`  (note: if you have updated dependencies, you may need to remove `node_modules` folder and reinstall all. )
 * `npm run deploy`
 
 ## Restart services after server restart
