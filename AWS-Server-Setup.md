@@ -63,7 +63,7 @@ GATSBY_TILE_HOST = <root URL of tile host>
 Basic instructions here: https://medium.com/@jgefroh/a-guide-to-using-nginx-for-static-websites-d96a9d034940
 and here: https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-18-04
 
-* `sudo apt-get update && sudo apt-get install nginx`
+* `sudo apt-get update && sudo apt-get install -y nginx`
 * update firewall to allow nginx: `sudo ufw allow 'Nginx Full'`
 * remove the default config file: `sudo rm /etc/nginx/sites-enabled/default`
 * copy `/deploy/nginx.conf` in the repo directory and rename to `/etc/nginx/sites-available/sarp`: `sudo cp /home/app/sarp/deploy/nginx.conf /etc/nginx/sites-available/sarp`
