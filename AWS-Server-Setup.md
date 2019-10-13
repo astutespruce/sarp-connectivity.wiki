@@ -30,7 +30,7 @@ Create user for the application
 ## Clone the repository
 * `sudo su app`
 * `cd ~`
-`git clone https://github.com/consbio/sarp.git`
+`git clone https://github.com/astutespruce/sarp-connectivity.git sarp`
 * `cd sarp`
 * create and populate the environment variables: `vim api/.env`:
 ```
@@ -49,16 +49,15 @@ GATSBY_TILE_HOST = <root URL of tile host>
 
 ## Install and build mbtileserver
 
-* Install go 1.10 according to the installation instructions on the Golang site: https://github.com/golang/go/wiki/Ubuntu
+* Install go 1.13 according to the installation instructions on the Golang site: https://github.com/golang/go/wiki/Ubuntu
 * note: `go get` installs to ~/go` by default
 * `sudo su app`
 * `go get github.com/consbio/mbtileserver`, this installs `mbtilserver` to `~/go/bin/mbtileserver`
-* edit `~/.profile`: add this line: `PATH="$HOME/go/bin:$PATH"`
 
-## Install `nodejs`:
+## Install `nodejs` 10:
 * as `ubuntu` user
 * `curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -`
-* `sudo apt-get install -y nodejs`
+* `sudo apt-get update && sudo apt-get install -y nodejs`
 
 ## Install nginx
 Basic instructions here: https://medium.com/@jgefroh/a-guide-to-using-nginx-for-static-websites-d96a9d034940
