@@ -73,7 +73,28 @@ and here: https://www.digitalocean.com/community/tutorials/how-to-install-nginx-
 Setup SSL support according to the instructions [here](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-18-04).
 
 
-## Install Python, pipenv, and python dependencies
+## Install Python 3.7, pipenv, and python dependencies
+* `sudo apt install -y software-properties-common`
+* `sudo add-apt-repository ppa:deadsnakes/ppa`
+* `sudo apt install -y python3.7`
+* `sudo apt install python3-pip`
+* `sudo python3.7 -m pip install pip` (note: since Python3.7 is using it's own version of pip, you must call it this way)
+* `sudo python3.7 -m pip install pipenv`
+
+
+IN PROGRESS:
+As `app` user:
+* `cd ~/sarp`
+* `pipenv --three` (should automatically try to use 3.7)
+* `pipenv shell`
+* `pip install -e .`    (installs local folder in develop mode, to make accessing modules across folders easier)
+
+
+* `pipenv install`
+
+
+OLD:
+
 * `sudo apt-get install -y python3 python3-pip`
 * `sudo pip3 install pipenv`
 As `app` user
