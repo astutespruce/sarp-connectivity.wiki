@@ -30,7 +30,7 @@ Create user for the application
 ## Clone the repository
 * `sudo su app`
 * `cd ~`
-`git clone https://github.com/astutespruce/sarp-connectivity.git sarp`
+* `git clone https://github.com/astutespruce/sarp-connectivity.git sarp`
 * `cd sarp`
 * create and populate the environment variables: `vim api/.env`:
 ```
@@ -76,8 +76,7 @@ Setup SSL support according to the instructions [here](https://www.digitalocean.
 ## Install Python 3.7, pipenv, and python dependencies
 * `sudo apt install -y software-properties-common`
 * `sudo add-apt-repository ppa:deadsnakes/ppa`
-* `sudo apt install -y python3.7`
-* `sudo apt install python3-pip`
+* `sudo apt install -y python3.7 python3-pip`
 * `sudo python3.7 -m pip install pip` (note: since Python3.7 is using it's own version of pip, you must call it this way)
 * `sudo python3.7 -m pip install pipenv`
 
@@ -86,21 +85,8 @@ IN PROGRESS:
 As `app` user:
 * `cd ~/sarp`
 * `pipenv --three` (should automatically try to use 3.7)
-* `pipenv shell`
+* `pipenv install` (may need to `pipenv install --skip-lock` if it breaks during regular install)
 * `pip install -e .`    (installs local folder in develop mode, to make accessing modules across folders easier)
-
-
-* `pipenv install`
-
-
-OLD:
-
-* `sudo apt-get install -y python3 python3-pip`
-* `sudo pip3 install pipenv`
-As `app` user
-* `cd ~/sarp`
-* `pipenv --three`
-* `pipenv install`
 
 
 To test that things are working (copy the data up first - below):
