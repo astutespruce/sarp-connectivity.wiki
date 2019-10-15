@@ -52,7 +52,7 @@ GATSBY_TILE_HOST = <root URL of tile host>
 * Install go 1.13 according to the installation instructions on the Golang site: https://github.com/golang/go/wiki/Ubuntu
 * note: `go get` installs to ~/go` by default
 * `sudo su app`
-* `go get github.com/consbio/mbtileserver`, this installs `mbtilserver` to `~/go/bin/mbtileserver`
+* `go get github.com/consbio/mbtileserver`, this installs `mbtileserver` to `~/go/bin/mbtileserver`
 
 ## Install `nodejs` 10:
 * as `ubuntu` user
@@ -67,6 +67,7 @@ and here: https://www.digitalocean.com/community/tutorials/how-to-install-nginx-
 * update firewall to allow nginx: `sudo ufw allow 'Nginx Full'`
 * remove the default config file: `sudo rm /etc/nginx/sites-enabled/default`
 * copy `/deploy/nginx.conf` in the repo directory and rename to `/etc/nginx/sites-available/sarp`: `sudo cp /home/app/sarp/deploy/nginx.conf /etc/nginx/sites-available/sarp`
+* if this is a staging server, use `/deploy/nginx.conf.staging` instead: sudo cp /home/app/sarp/deploy/nginx.conf.staging /etc/nginx/sites-available/sarp
 * `sudo ln -s /etc/nginx/sites-available/sarp /etc/nginx/sites-enabled/`
 * `sudo systemctl restart nginx`
 
@@ -80,13 +81,12 @@ Setup SSL support according to the instructions [here](https://www.digitalocean.
 * `sudo python3.7 -m pip install pip` (note: since Python3.7 is using it's own version of pip, you must call it this way)
 * `sudo python3.7 -m pip install pipenv`
 
-
-IN PROGRESS:
 As `app` user:
 * `cd ~/sarp`
 * `pipenv --three` (should automatically try to use 3.7)
 * `pipenv install` (may need to `pipenv install --skip-lock` if it breaks during regular install)
 * `pip install -e .`    (installs local folder in develop mode, to make accessing modules across folders easier)
+* `mkdir data && mkdir data/api`
 
 
 To test that things are working (copy the data up first - below):
@@ -101,15 +101,17 @@ Note: it will raise warnings about Sentry not being configured, even if Senty in
 
 
 ## Setup services
-As `ubuntu` user from within repository root:
-* `sudo cp deploy/service/* /etc/systemd/system/`
+As `ubuntu` user:
+* `sudo cp /home/app/sarp/deploy/service/* /etc/systemd/system/`
 
 Verify that each service runs properly.  For each service name in `deploy/service/<service_name>.service`
 * `sudo service <service_name> start`
 * `sudo service <service_name> status` (look for errors or success)
 * `sudo service <service_name> stop`
 
-
+Enable these on restart:
+* `sudo systemctl enable flask`
+* `sudo systemctl enable mbtileserver`
 
 ### Routine data transfer and code updates
 
@@ -121,8 +123,8 @@ Verify that each service runs properly.  For each service name in `deploy/servic
 
 
 ## Copying data up
-* on local (dev, copy `feather` files in `sarp/data/derived/` to server: `scp *.feather sarp:/tmp`
-* on remote: `sudo mv /tmp/*.feather /home/app/sarp/data/derived`
+* on local (dev, copy `feather` files in `sarp/data/api/` to server: `scp *.feather sarp:/tmp`
+* on remote: `sudo mv /tmp/*.feather /home/app/sarp/data/api`
 * restart `flask`: `sudo service flask restart` then verify the API endpoints are up.
 
 ## Build and deploy frontend (needed after code updates)
