@@ -71,7 +71,13 @@ and here: https://www.digitalocean.com/community/tutorials/how-to-install-nginx-
 * `sudo ln -s /etc/nginx/sites-available/sarp /etc/nginx/sites-enabled/`
 * `sudo systemctl restart nginx`
 
-Setup SSL support according to the instructions [here](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-18-04).
+On production server, using the main `nginx.conf` config file, setup SSL support according to the instructions [here](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-18-04):
+* `sudo add-apt-repository ppa:certbot/certbot`
+* `sudo apt install -y python-certbot-nginx`
+* `sudo certbot --nginx -d connectivity.sarpdata.com -d www.connectivity.sarpdata.com`
+
+Verify that auto-renewal works:
+* `sudo certbot renew --dry-run`
 
 
 ## Install Python 3.7, pipenv, and python dependencies
