@@ -13,6 +13,9 @@ sudo swapon /swapfile
 ```
 * Add this to `/etc/fstab`: `/swapfile none swap sw 0 0`
 
+### Add more space (until next rebuild of machine)
+
+Follow instructions [here](https://medium.com/@dharanviper/how-to-attach-and-permanent-mount-an-ebs-volume-to-ec2-linux-instance-dec32deba9f2) to create a 10 GB volume and attach it to the instance.
 
 ## Setup accounts and directories
 
