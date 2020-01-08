@@ -25,7 +25,6 @@ Create user for the application
 * `sudo usermod -a -G www-data ubuntu`
 
 * `sudo mkdir /var/www/sarp`
-* `sudo mkdir /var/www/sarp/tiles`
 * `sudo mkdir /var/www/sarp/site`
 * `sudo chown -R app:www-data /var/www/sarp`
 
@@ -125,9 +124,7 @@ Enable these on restart:
 ### Routine data transfer and code updates
 
 ## Copying tiles up
-* on local (dev) machine, copy contents of `sarp/tiles` to server: `scp *.mbtiles sarp:/tmp`
-* on remote machine (as `ubuntu` user): `sudo chown app:www-data /tmp/*.mbtiles`
-* `sudo mv /tmp/*.mbtiles /var/www/sarp/tiles`
+* on local (dev) machine, copy contents of `sarp/tiles` to server: `rsync -azvhP --append *.mbtiles sarp:/tiles`
 * restart `mbtileserver`: `sudo service mbtileserver restart`
 
 
@@ -137,6 +134,7 @@ Enable these on restart:
 * restart `flask`: `sudo service flask restart` then verify the API endpoints are up.
 
 ## Build and deploy frontend (needed after code updates)
+* `sudo npm install -g gatsby-cli`
 * `sudo su app`
 * `cd ~/sarp/ui`
 * `npm install`  (note: if you have updated dependencies, you may need to remove `node_modules` folder and reinstall all. )
